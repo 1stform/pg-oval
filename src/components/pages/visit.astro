@@ -1,0 +1,70 @@
+---
+import { address, links, money, rates } from '../../data/oval'
+import Action from '../Action.astro'
+import Notice from '../Notice.astro'
+import Track from '../Track.astro'
+---
+
+<Notice>
+  <Action to="/hours/" variant="link">
+    See the weekly hours
+  </Action>
+</Notice>
+<Track>
+  <p>
+    One lap is
+    <br />
+    400 metres
+  </p>
+</Track>
+<section>
+  <h2>
+    <span class="number">1</span> Come around behind the CN Centre
+  </h2>
+  <p>
+    Head to {address} in Prince George and look behind the arena. You’ll see the track and a log building with
+    a red roof.
+  </p>
+  <Action to={links.maps}>Get directions</Action>
+</section>
+<section>
+  <h2>
+    <span class="number">2</span> Change in Canfor House
+  </h2>
+  <p>That’s the log building. It’s our heated change room, right beside the ice.</p>
+</section>
+<section>
+  <h2>
+    <span class="number">3</span> Pay for your skate
+  </h2>
+  <p>
+    Drop {money(rates.single.cash)} per skater or {money(rates.family.cash)} per family in the box on the post
+    outside Canfor House. You can also pay online for 50¢ more. Season pass holders can go straight to the
+    ice.
+  </p>
+  <Action to="/admission/" variant="link">
+    Admission and passes
+  </Action>
+</section>
+<section>
+  <h2>
+    <span class="number">4</span> Get on the track
+  </h2>
+  <p>
+    Choose an open skate for a relaxed lap with any style of skate. Follow the track counterclockwise and stay
+    on the inside if you’re going slowly. Children under 12 need an adult with them.
+  </p>
+  <Action to="/rules/" variant="link">
+    Read the skating rules
+  </Action>
+</section>
+<section>
+  <h2>What to bring</h2>
+  <p>
+    Dress for the wind, pack gloves and bring a helmet. Bring your own skates if you can. We rent skates from
+    noon to 4 pm on weekends when volunteers are available.
+  </p>
+  <Action to="/rentals/" variant="link">
+    Rental options
+  </Action>
+</section>

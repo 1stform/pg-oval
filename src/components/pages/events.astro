@@ -1,0 +1,39 @@
+---
+import { links, mail } from '../../data/oval'
+import Action from '../Action.astro'
+import Photo from '../Photo.astro'
+---
+
+<section>
+  <h2>Prince George Iceman</h2>
+  <h3>
+    <time datetime="2027-02-07">Sunday, February 7, 2027</time>
+  </h3>
+  <p>
+    The Oval is the planned skating leg of this winter multisport race. Ice conditions can change the course.
+    Check the race organizer’s updates before heading out to compete or cheer.
+  </p>
+  <Action to={links.iceman}>Race details and updates</Action>
+</section>
+<Photo name="speed" />
+<section>
+  <h2>Speed skating</h2>
+  <p>
+    The Prince George Blizzard Speed Skating Club uses the Oval for long track practice. The club runs
+    learn-to-skate sessions and lists races and registration dates on its website.
+  </p>
+  <Action to={links.iceClub} variant="link">
+    Visit the club
+  </Action>
+</section>
+<section>
+  <h2>Host an event</h2>
+  <p>
+    In 2022, an ice disco at the Oval raised over $30,000 for the Prince George Hospice Palliative Care
+    Society. Have an idea for a community skate? Tell us your preferred date, group size and what you have
+    planned.
+  </p>
+  <Action to={mail('Event at the Oval')} variant="outline">
+    Ask about an event
+  </Action>
+</section>

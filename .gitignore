@@ -1,0 +1,26 @@
+.work/
+node_modules/
+dist/
+.astro/
+.DS_Store
+test-results/
+playwright-report/
+.env*
+releases/
+dist-pages/
+tmp/
+
+# Kept on the working machine. This repository is public.
+NOTES.md
+brands/
+output/
+review/
+public/documents/
+scripts/check.mjs
+scripts/finish.mjs
+scripts/guide.mjs
+scripts/link-brandkit.mjs
+scripts/logo-*
+scripts/package.mjs
+scripts/staff-card.mjs
+scripts/sync.mjs

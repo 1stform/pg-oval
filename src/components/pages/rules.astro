@@ -1,0 +1,51 @@
+---
+import { mail } from '../../data/oval'
+import Action from '../Action.astro'
+---
+
+<ul class="lanes">
+  <li>Slower skaters keep to the inside</li>
+  <li>Faster skaters keep to the outside</li>
+</ul>
+<section>
+  <h2>For every skate</h2>
+  <ul>
+    <li>Skating is unsupervised and at your own risk. Helmets are recommended.</li>
+    <li>A responsible adult must accompany children under 12.</li>
+    <li>Enter at the marked access point. Look both ways and wait for a gap before crossing a lane.</li>
+    <li>
+      Skate counterclockwise and overtake on the outside. Follow the posted code and avoid dangerous
+      manoeuvres.
+    </li>
+    <li>Clear the ice for maintenance. Tell a volunteer about holes or damage as soon as possible.</li>
+  </ul>
+  <Action to={mail('Ice repair needed')} variant="link">
+    Report ice damage
+  </Action>
+</section>
+<section>
+  <h2>Open skating</h2>
+  <p>
+    All types of skates are welcome. Slower skaters stay inside, faster skaters use the outside. Keep
+    strollers and sleds in the innermost lane. On long blades, keep a recreational pace and skate
+    individually, without forming a train.
+  </p>
+</section>
+<section>
+  <h2>Long blade sessions</h2>
+  <p>
+    Wear speed skates or Nordic blades. Use the middle lane at slower speeds and the outside lane for faster
+    laps. Stop only in the inside lane. Ask a coach or another skater for help crossing if needed.
+  </p>
+  <Action to="/hours/#schedule" variant="link">
+    Check session times
+  </Action>
+</section>
+<section>
+  <h2>Around the venue</h2>
+  <ul>
+    <li>Leave pets, hockey sticks, nets and pucks at home.</li>
+    <li>Alcohol is prohibited. Keep smoking outside the grounds and at least 30 metres from the gate.</li>
+    <li>Violence and harassment are prohibited. Security cameras may monitor the track and parking area.</li>
+  </ul>
+</section>

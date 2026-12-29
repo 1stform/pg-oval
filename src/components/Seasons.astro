@@ -1,0 +1,65 @@
+---
+import { seasons, pastHours } from '../data/history'
+import { pageHours } from '../data/oval'
+import { pathFor } from '../lib/site'
+const most = Math.max(...seasons.map(([, days]) => days || 0))
+const span = pageHours.to - pageHours.from
+const share = (n: number) => +(n * 100).toFixed(2) + '%'
+---
+
+<section id="seasons">
+  <h2>How long the ice has lasted</h2>
+  <p>
+    In 2019–20 we opened on November 30. Last season the crew had to wait until December 23, warm spells
+    closed the track four times, and it was all over by March 1.
+  </p>
+  <table class="seasons">
+    <thead>
+      <tr>
+        <th scope="col">Winter</th>
+        <th scope="col">Days open</th>
+        <th scope="col">Visits</th>
+      </tr>
+    </thead>
+    <tbody>
+      {seasons.map(([season, days, visits]) => (
+        <tr>
+          <th scope="row">{season}</th>
+          <td>
+            {days ? (
+              <span class="length" style={'--share:' + share(days / most)}>
+                {days}
+              </span>
+            ) : (
+              <span class="none">Not counted</span>
+            )}
+          </td>
+          <td>{visits ? visits.toLocaleString('en-CA') : <span class="none">Not counted</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="source">
+    Counts come from the <a href={pathFor('society')}>Society’s annual report</a>. The visitor counter was
+    broken for much of last season.
+  </p>
+</section>
+<section>
+  <h2>Hours, then and now</h2>
+  <p>In the winters we have records for, we closed at 8:30 pm. Weekdays used to start an hour earlier.</p>
+  <ul class="then">
+    {pastHours.map((h) => (
+      <li>
+        <strong>{h.season}</strong>
+        <span>{h.when}</span>
+        <span class="period">
+          <span
+            style={`margin-left:${share((h.from - pageHours.from) / span)};width:${share((h.to - h.from) / span)}`}
+          >
+            {h.text}
+          </span>
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

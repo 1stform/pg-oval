@@ -1,0 +1,25 @@
+---
+import { url } from '../lib/site'
+import { photos, type Photo } from '../data/oval'
+interface Props {
+  name: Photo
+  eager?: boolean
+  small?: boolean
+  decorative?: boolean
+}
+const { name, eager, small, decorative } = Astro.props
+const src = (suffix: string) => url('photos/' + name + suffix + '.webp')
+---
+
+<picture>
+  {!small && <source media="(max-width: 600px)" srcset={src('-sm')} />}
+  <img
+    src={src(small ? '-sm' : '')}
+    alt={decorative ? '' : photos[name]}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    width="1100"
+    height="733"
+  />
+</picture>

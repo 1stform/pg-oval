@@ -1,0 +1,50 @@
+---
+import { links, mail, money, season } from '../../data/oval'
+import Action from '../Action.astro'
+---
+
+<section>
+  <h2>Choose your {season} pass</h2>
+  <p>
+    Complete the form and pay for the same pass. Both steps open in separate tabs. If you already paid through
+    the form, skip the payment link below.
+  </p>
+  <div class="plans across">
+    {links.membership.map((m, i) => (
+      <section class:list={['sign', i ? 'orange' : 'green']}>
+        <h3>{m.title}</h3>
+        <strong>{money(m.price)}</strong>
+        <p>{m.copy}</p>
+        <ol>
+          <li>
+            <Action to={m.form} variant="link" blank>
+              Fill in the {m.title.toLowerCase()} form
+            </Action>
+          </li>
+          <li>
+            <Action to={m.pay} variant="link" blank>
+              Pay {money(m.price)} online
+            </Action>
+          </li>
+        </ol>
+      </section>
+    ))}
+  </div>
+  <p>
+    Membership runs from December 1, 2026 to November 30, 2027. It’s non-refundable and can’t be transferred.
+    Skating days depend on the weather. The store confirms pass availability.
+  </p>
+</section>
+<section id="paper">
+  <h2>Prefer a paper form?</h2>
+  <p>Email the Society for the current season’s application and instructions for returning it.</p>
+  <Action to={mail('Paper membership application for ' + season)} variant="link">
+    Request a paper form
+  </Action>
+</section>
+<section>
+  <h2>Give a season pass</h2>
+  <Action to={links.gift} variant="link">
+    View membership gift cards
+  </Action>
+</section>

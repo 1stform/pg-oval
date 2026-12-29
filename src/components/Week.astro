@@ -1,0 +1,74 @@
+---
+import { schedule, kinds, range, capital, pageHours, status, type Session } from '../data/oval'
+interface Props {
+  note?: boolean
+}
+const { note = true } = Astro.props
+const words = {
+  waiting: 'These start once the ice is ready.',
+  making: 'These start once the ice is ready.',
+  over: 'These were the regular hours this season.',
+}
+const lead = (words as Record<string, string>)[status.state] || 'These are the regular hours.'
+const span = pageHours.to - pageHours.from
+const percent = (h: number) => +(((h - pageHours.from) / span) * 100).toFixed(3) + '%'
+const place = (s: Session) => `left:${percent(s.from)};width:${+(((s.to - s.from) / span) * 100).toFixed(3)}%`
+const marks = [
+  [10, '10 am'],
+  [12, 'noon'],
+  [14, '2'],
+  [16, '4'],
+  [18, '6'],
+  [20, '8 pm'],
+] as const
+---
+
+<section class="sign week" id="schedule">
+  <h2>Hours</h2>
+  {note && (
+    <p>
+      {lead} {status.state !== 'over' && 'Weather and flooding can change them on the day.'}
+    </p>
+  )}
+  <div class="axis" aria-hidden="true">
+    <div>
+      {marks.map(([h, label]) => (
+        <span style={'left:' + percent(h)}>{label}</span>
+      ))}
+    </div>
+  </div>
+  <ul class="days">
+    {schedule.map(({ day, sessions }) => {
+      const long = sessions.find((s) => s.kind === 'long')
+      return (
+        <li data-day={day}>
+          <div class="day">
+            <strong>{day}</strong>
+            {long && <small aria-hidden="true">Long blades {range(long)}</small>}
+          </div>
+          <div class="bars">
+            <ul class="sessions">
+              {sessions.map((s) => (
+                <li class={s.kind} style={place(s)}>
+                  <span class="hours-text">{capital(range(s))}</span>
+                  {s.kind !== 'any' && <span class="sr">, {kinds[s.kind]}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      )
+    })}
+  </ul>
+  <span class="needle" data-from={pageHours.from} data-to={pageHours.to} hidden>
+    <span>Now</span>
+  </span>
+  <ul class="key" aria-hidden="true">
+    {Object.entries(kinds).map(([kind, label]) => (
+      <li class={kind}>{label}</li>
+    ))}
+  </ul>
+</section>
+<script>
+  import '../lib/live'
+</script>

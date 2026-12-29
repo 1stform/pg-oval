@@ -1,0 +1,33 @@
+---
+import { links, mail } from '../../data/oval'
+import Action from '../Action.astro'
+import Photo from '../Photo.astro'
+---
+
+<section>
+  <h2>Join the crew</h2>
+  <p>
+    Tell us when you’re free, what you’d like to learn and which equipment you’ve used. Complete the volunteer
+    intake form and waiver to get started.
+  </p>
+  <Action to={links.volunteer}>Volunteer intake form</Action>
+</section>
+<section>
+  <h2>Where you can help</h2>
+  <h3>Making ice</h3>
+  <p>
+    Clear fresh snow and flood the track in thin layers. When temperatures drop, every extra pair of hands
+    helps get the ice ready.
+  </p>
+  <h3>Maintaining equipment</h3>
+  <p>
+    Help keep the machines running between shifts. Let us know if you’ve worked with trucks, loaders or ice
+    resurfacers.
+  </p>
+  <h3>Fitting skates</h3>
+  <p>Spend a weekend afternoon helping people find their size, try Nordic blades and return their gear.</p>
+  <Action to={mail('Volunteering at the Oval')} variant="link">
+    Ask about a role
+  </Action>
+</section>
+<Photo name="benches" />

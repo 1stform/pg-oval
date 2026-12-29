@@ -1,0 +1,79 @@
+---
+import { Moon, Sun } from '@lucide/astro'
+import { nav, groups, pages, url, pathFor } from '../lib/site'
+import { name } from '../data/oval'
+const current = Astro.url.pathname.replace(/\/$/, '').split('/').pop()
+const mark = (page: string) => (current === page ? 'page' : undefined)
+---
+
+<header id="top">
+  <div class="header-wrap">
+    <a class="logo" aria-label={name + ' home'} href={url()}>
+      <img
+        class="logo-day"
+        src={url('brand/pg-oval-primary-day.svg')}
+        alt="Prince George Oval"
+        width="220"
+        height="36"
+      />
+      <img
+        class="logo-night"
+        src={url('brand/pg-oval-primary-night.svg')}
+        alt="Prince George Oval"
+        width="220"
+        height="36"
+      />
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      {nav.map(([page, label]) => (
+        <a href={pathFor(page)} aria-current={mark(page)}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="theme-switch" aria-label="Night mode" aria-pressed="false" hidden>
+        <Moon size={21} aria-hidden="true" />
+        <Sun size={22} aria-hidden="true" />
+      </button>
+      <button type="button" class="menu" aria-expanded="false" aria-controls="all-pages">
+        Menu
+      </button>
+    </div>
+  </div>
+  <nav id="all-pages" aria-label="All pages" hidden>
+    {groups.map((group) => (
+      <div>
+        <h2>{group.title}</h2>
+        <ul>
+          {group.items.map((page) => (
+            <li>
+              <a href={pathFor(page)} aria-current={mark(page)}>
+                {pages[page].label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </nav>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu')!
+  const panel = document.querySelector<HTMLElement>('#all-pages')!
+  function set(open: boolean) {
+    panel.hidden = !open
+    button.setAttribute('aria-expanded', String(open))
+  }
+  button.addEventListener('click', () => set(panel.hidden === true))
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || panel.hidden) return
+    set(false)
+    button.focus()
+  })
+  for (const event of ['click', 'focusin'])
+    document.addEventListener(event, (e) => {
+      if (!panel.hidden && e.target instanceof Element && !e.target.closest('header')) set(false)
+    })
+  matchMedia('(max-width: 1080px)').addEventListener('change', () => set(false))
+</script>

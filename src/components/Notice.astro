@@ -1,0 +1,22 @@
+---
+import { status, updateDate } from '../data/oval'
+---
+
+<section class:list={['sign notice', status.tone]}>
+  <h2>
+    <span class="sr">Ice notice: {status.label}.</span>
+    <span class="lines" data-headline>
+      <span>{status.headline[0]}</span> <span>{status.headline[1]}</span>
+    </span>
+  </h2>
+  <div>
+    <p>
+      {status.note} Updated <time datetime={status.date}>{updateDate}</time>.
+    </p>
+    <p class="live" data-live hidden></p>
+    <slot />
+  </div>
+</section>
+<script>
+  import '../lib/live'
+</script>

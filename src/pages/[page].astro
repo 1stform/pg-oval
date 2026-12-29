@@ -1,0 +1,38 @@
+---
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js'
+import Layout from '../layouts/Layout.astro'
+import Bend from '../components/Bend.astro'
+import { pages, groups, pathFor, type Page } from '../lib/site'
+import '../styles/inside.css'
+export function getStaticPaths() {
+  return Object.keys(pages).map((page) => ({ params: { page } }))
+}
+const slug = Astro.params.page as Page
+const { label, image, intro } = pages[slug]
+const group = groups.find((g) => g.items.includes(slug))!
+const bodies = import.meta.glob<{ default: AstroComponentFactory }>('../components/pages/*.astro', {
+  eager: true,
+})
+const Content = bodies['../components/pages/' + slug + '.astro'].default
+---
+
+<Layout title={label} description={intro} image={image}>
+  <div class="page-head">
+    <div>
+      <h1>{label}</h1>
+      <p>{intro}</p>
+    </div>
+    <Bend name={image} />
+  </div>
+  <nav class="nearby" aria-label={group.title + ' pages'}>
+    {group.items.map((i) => (
+      <a href={pathFor(i)} aria-current={i === slug ? 'page' : undefined}>
+        {pages[i].label}
+      </a>
+    ))}
+  </nav>
+  <div class="content">
+    <Content />
+  </div>
+  <div class="finish" aria-hidden="true"></div>
+</Layout>

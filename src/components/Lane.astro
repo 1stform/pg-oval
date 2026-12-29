@@ -1,0 +1,37 @@
+---
+import { bands, colour, stops } from '../lib/track'
+interface Props {
+  /** Lengths of lane that change colour between two points of the journey from ice (0) to dark red (1). */
+  paths: string[]
+  from: number
+  to: number
+  /** The line the colour change runs along: x1, y1, x2, y2. */
+  run: [number, number, number, number]
+  /** Lengths that stay the starting colour. */
+  flat?: string[]
+  scale?: number
+  id: string
+}
+const { paths, from, to, run, flat = [], scale = 1, id } = Astro.props
+const [x1, y1, x2, y2] = run
+---
+
+<defs>
+  {bands.map(([band]) => (
+    <linearGradient id={id + '-' + band} gradientUnits="userSpaceOnUse" x1={x1} y1={y1} x2={x2} y2={y2}>
+      {stops(band, from, to).map(([color, at]) => (
+        <stop offset={at + '%'} style={'stop-color:' + color} />
+      ))}
+    </linearGradient>
+  ))}
+</defs>
+{bands.map(([band, width]) => (
+  <g class="band" stroke-width={+(width * scale).toFixed(2)}>
+    {flat.map((d) => (
+      <path d={d} style={'stroke:' + colour(band, from)} />
+    ))}
+    {paths.map((d) => (
+      <path d={d} stroke={`url(#${id}-${band})`} />
+    ))}
+  </g>
+))}

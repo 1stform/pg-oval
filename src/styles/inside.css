@@ -1,0 +1,574 @@
+/* The page photo sits inside one end of the track, which runs off the right of the screen. */
+.page-head {
+  --u: clamp(0.28px, 0.032vw, 0.62px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 47vw;
+  gap: calc(var(--u) * 142 + clamp(24px, 4vw, 70px));
+  align-items: center;
+  overflow: hidden;
+  padding-left: var(--gut);
+  background: var(--page);
+}
+.page-head h1 {
+  font-size: clamp(42px, 5.3vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+.page-head p {
+  max-width: 33em;
+  margin-top: 1em;
+  font-size: clamp(18px, 1.5vw, 26px);
+  line-height: 1.42;
+}
+.bend {
+  height: clamp(210px, 24vw, 470px);
+  margin-block: calc(var(--u) * 142 + clamp(22px, 2.6vw, 48px));
+  position: relative;
+  border-radius: 100vw 0 0 100vw;
+}
+.bend span {
+  position: absolute;
+  inset: calc(var(--u) * var(--out) * -1);
+  border-radius: 100vw 0 0 100vw;
+}
+.bend picture {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+.bend.canfor img {
+  object-position: 50% 62%;
+}
+.bend.family img {
+  object-position: 50% 28%;
+}
+.bend:is(.friends, .pair) img {
+  object-position: 50% 38%;
+}
+.bend.speed img {
+  object-position: 50% 55%;
+}
+
+.nearby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px clamp(18px, 2.4vw, 40px);
+  padding: 22px var(--gut) 0;
+  font-size: 17px;
+}
+.nearby a {
+  padding: 6px 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.nearby a:hover,
+.nearby [aria-current] {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 4px;
+  text-underline-offset: 7px;
+}
+
+/* Headings on the left, answers on the right. Boards and photos take the full width. */
+.content {
+  display: grid;
+  gap: clamp(52px, 5.6vw, 104px);
+  padding: clamp(44px, 4.6vw, 84px) var(--gut) clamp(64px, 7vw, 130px);
+}
+.content > section:not(.sign) {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  column-gap: var(--gap);
+  align-items: start;
+}
+.content > section:not(.sign) > * {
+  grid-column: 2;
+}
+.content > section:not(.sign) > h2 {
+  grid-column: 1;
+  grid-row: 1 / span 24;
+  max-width: 11em;
+}
+.content > section > .across {
+  grid-column: 1/-1 !important;
+}
+.content h2 {
+  font-size: clamp(29px, 2.75vw, 50px);
+  line-height: 1.06;
+}
+.content p,
+.content ul:not([class]) {
+  max-width: 36em;
+  font-size: clamp(18px, 1.32vw, 22px);
+}
+.content section > * + p {
+  margin-top: 0.9em;
+}
+.content section:not(.sign) > h2 + p {
+  margin-top: 0;
+}
+.content h3 {
+  margin-top: 1.2em;
+}
+.content h2 + h3 {
+  margin-top: 0;
+}
+.content h3 + p {
+  margin-top: 0.2em !important;
+}
+.content ul:not([class]) {
+  list-style: disc;
+  padding-left: 1.1em;
+}
+.content ul:not([class]) li + li {
+  margin-top: 0.6em;
+}
+.content ul:not([class]) ::marker {
+  color: var(--red);
+}
+.content section > .action {
+  justify-self: start;
+  margin-top: 24px;
+}
+.content section > .action.link {
+  margin-top: 14px;
+}
+.content .actions,
+.page-head .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 24px;
+}
+.content > picture {
+  height: clamp(260px, 42vw, 760px);
+}
+.content > picture img {
+  object-position: 50% 58%;
+}
+.content > section:not(.sign) > h2 .number {
+  margin-bottom: 14px;
+}
+.number {
+  display: block;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font: 700 20px/41px var(--body);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+/* On a plain page the hours frame lines up with everything else. */
+.content > .week:before {
+  inset: 0;
+}
+
+/* Ice notice */
+.notice {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 18px clamp(24px, 4vw, 70px);
+  align-items: center;
+  color: #fff;
+}
+.notice .lines > span {
+  display: inline-block;
+}
+.notice .live {
+  margin-top: 0.5em;
+  font-weight: 700;
+}
+.content .notice h2 {
+  font-size: clamp(36px, 4.6vw, 84px);
+  line-height: 0.98;
+}
+.notice .action {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+/* Lane rules, painted the way they run on the track */
+.lanes {
+  margin-inline: calc(var(--gut) * -1);
+  color: #fff;
+  font: 900 clamp(21px, 3vw, 52px) / 1.1 var(--sign);
+  letter-spacing: -0.02em;
+}
+.lanes li {
+  text-wrap: balance;
+  padding: 0.6em var(--gut) 0.55em;
+  background: var(--red);
+  border-block: 0.16em solid var(--edge);
+}
+.lanes li + li {
+  margin-top: 1.15em;
+  position: relative;
+}
+.lanes li + li:before {
+  content: '';
+  position: absolute;
+  inset: auto 0 calc(100% + 0.16em);
+  height: 1.15em;
+  background: linear-gradient(
+    var(--orange) 0 24%,
+    #fff 0 43%,
+    var(--night) 0 57%,
+    #fff 0 76%,
+    var(--orange) 0
+  );
+}
+
+/* Tables */
+table {
+  width: 100%;
+  margin-block: 4px 26px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: clamp(19px, 1.6vw, 27px);
+}
+th,
+td {
+  padding: 14px 0 10px;
+  border-bottom: 2px solid var(--rule);
+}
+td {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  font-size: 17px;
+  font-weight: 400;
+}
+td,
+thead th + th {
+  width: 24%;
+  text-align: right;
+}
+
+/* Season passes */
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-block: 30px;
+}
+.plans section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.plans h3 {
+  margin: 0;
+  font: 900 clamp(26px, 2.2vw, 38px) / 1.1 var(--sign);
+  letter-spacing: -0.02em;
+}
+.plans strong {
+  margin: 0.08em 0 0.12em;
+  font: 900 clamp(76px, 8vw, 150px) / 1 var(--sign);
+  letter-spacing: -0.05em;
+}
+.plans ol {
+  margin: auto 0 0;
+  padding: 24px 0 0 1.2em;
+  font-weight: 700;
+}
+.plans li + li {
+  margin-top: 8px;
+}
+
+/* Winters since 2009 */
+.seasons {
+  margin-top: 26px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.seasons :is(th, td) {
+  width: auto;
+  padding: 3px 0;
+  border: 0;
+  line-height: 1.3;
+  font-weight: 400;
+}
+.seasons thead th {
+  padding-bottom: 8px;
+}
+.seasons :is(th, td):first-child {
+  width: 5.6em;
+}
+.seasons :is(th, td):nth-child(2) {
+  text-align: left;
+}
+.seasons :is(th, td):last-child {
+  width: 7em;
+  text-align: right;
+}
+.length {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 2.2em;
+  font-weight: 700;
+}
+.length:before {
+  content: '';
+  flex: 0 0 var(--share);
+  height: 22px;
+  border-radius: 0 4px 4px 0;
+  background: var(--long);
+}
+.none {
+  color: var(--muted);
+}
+.content .source {
+  margin-top: 0;
+  font-size: 16px;
+}
+.then {
+  margin-top: 24px;
+}
+.then li {
+  display: grid;
+  grid-template-columns: 5.6em 6.4em 1fr;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+.period > span {
+  display: block;
+  padding: 8px 12px 4px;
+  background: var(--any);
+  color: var(--any-ink);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Documents and questions */
+.files li,
+.questions details {
+  border-bottom: 2px solid var(--rule);
+}
+.files {
+  margin-top: 18px;
+}
+.files a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 16px 0 12px;
+  font-size: 20px;
+}
+.files small {
+  font-size: 17px;
+  font-weight: 400;
+  text-align: right;
+}
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0 14px;
+  font-size: clamp(20px, 1.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+.questions details:first-child summary {
+  padding-top: 0;
+}
+.questions summary:after {
+  content: '+';
+  font-size: 1.35em;
+  line-height: 1;
+}
+.questions details[open] summary:after {
+  content: '–';
+}
+.questions summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.questions details[open] {
+  padding-bottom: 22px;
+}
+.questions p {
+  margin-bottom: 10px;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(8px, 1vw, 16px);
+  margin-top: 40px;
+}
+.gallery a {
+  grid-column: span 4;
+  height: 24vw;
+}
+.gallery a:nth-child(5n + 1),
+.gallery a:nth-child(5n + 2) {
+  height: 36vw;
+}
+.gallery a:nth-child(5n + 1) {
+  grid-column: span 7;
+}
+.gallery a:nth-child(5n + 2) {
+  grid-column: span 5;
+}
+.gallery a:last-child {
+  grid-column: 1/-1;
+}
+.gallery picture {
+  height: 100%;
+}
+.gallery a:hover {
+  outline: 4px solid var(--red);
+  outline-offset: 2px;
+}
+dialog {
+  width: min(1200px, 96vw);
+  max-height: 96dvh;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  color: #fff;
+  background: var(--night);
+}
+dialog::backdrop {
+  background: #050f24ea;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+#viewer {
+  width: 100%;
+  height: 76dvh;
+  object-fit: contain;
+  background: #050f24;
+}
+dialog button {
+  min-height: 44px;
+  padding: 4px 14px 0;
+  border: 0;
+  font-weight: 700;
+  color: var(--night);
+  background: #fff;
+}
+dialog button:hover {
+  background: var(--ice);
+}
+dialog :focus-visible {
+  outline-color: var(--ice);
+}
+dialog form {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.viewer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* Plan on the visit page */
+.content .track {
+  margin-inline: calc(var(--gut) * -1);
+}
+.content .infield p {
+  max-width: none;
+  font: 900 5.4vw/1 var(--sign);
+  letter-spacing: -0.04em;
+}
+
+/* One last length of lane above the footer */
+.finish {
+  height: clamp(44px, 5vw, 92px);
+  background: linear-gradient(var(--bands));
+}
+
+@media (max-width: 900px) {
+  .page-head {
+    display: block;
+    padding-left: 0;
+  }
+  .page-head > :first-child {
+    padding: 30px var(--gut) 0;
+  }
+  .page-head h1 {
+    font-size: clamp(39px, 10.4vw, 72px);
+  }
+  .bend {
+    --u: 0.36px;
+    height: clamp(190px, 45vw, 380px);
+    margin: 82px 0 74px calc(var(--gut) + 51px);
+  }
+  .content > section:not(.sign),
+  .notice,
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content > section:not(.sign) > *,
+  .content > section:not(.sign) > h2 {
+    grid-column: 1;
+  }
+  .content > section:not(.sign) > h2 {
+    grid-row: auto;
+    max-width: none;
+    margin-bottom: 14px;
+  }
+  .content > section:not(.sign) > h2 + .questions {
+    margin-top: 10px;
+  }
+  .content > picture {
+    height: 62vw;
+    margin-inline: calc(var(--gut) * -1);
+  }
+  .gallery a:nth-child(n) {
+    grid-column: span 6;
+    height: 34vw;
+  }
+  .gallery a:nth-child(3n + 1) {
+    grid-column: 1/-1;
+    height: 62vw;
+  }
+  #viewer {
+    height: 62dvh;
+  }
+}
+@media (max-width: 620px) {
+  .content .infield p {
+    font-size: 8.6vw;
+  }
+  .then li {
+    grid-template-columns: 5.6em 1fr;
+    margin-bottom: 14px;
+  }
+  .period {
+    grid-column: 1/-1;
+  }
+  .seasons :is(th, td):last-child {
+    width: 5em;
+  }
+  .files a {
+    display: block;
+  }
+  .files small {
+    display: block;
+    text-align: left;
+  }
+  td,
+  thead th + th {
+    width: 26%;
+  }
+}

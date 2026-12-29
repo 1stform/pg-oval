@@ -1,0 +1,42 @@
+---
+import { rates, money, links, mail } from '../../data/oval'
+import Action from '../Action.astro'
+import { pathFor } from '../../lib/site'
+---
+
+<section>
+  <h2>Weekends, noon to 4 pm</h2>
+  <p>
+    Rentals depend on ice conditions and volunteer availability. Check your size at the desk before paying. A
+    two-hour rental costs <strong>{money(rates.rental.cash)} in cash</strong> or{' '}
+    <strong>{money(rates.rental.online)} online</strong>. <a href={pathFor('admission')}>Admission</a> is
+    separate.
+  </p>
+  <Action to={links.rental}>Pay for a rental</Action>
+</section>
+<section>
+  <h2>Choosing skates</h2>
+  <p>
+    Try a pair of speed skates or bring compatible cross-country ski boots to use with Nordic blades. Check
+    with the crew about hockey skates before your visit. Bring your own figure skates.
+  </p>
+  <Action to={mail('Skate rental availability')} variant="link">
+    Ask about availability
+  </Action>
+</section>
+<section>
+  <h2>Sharpening by appointment</h2>
+  <p>
+    We can sharpen speed skates and Nordic blades. For hockey or figure skates, visit a local sports shop.
+  </p>
+  <Action to={mail('Skate sharpening')} variant="link">
+    Request sharpening
+  </Action>
+</section>
+<section>
+  <h2>Have a spare pair?</h2>
+  <p>Donations of gently used hockey and speed skates help us offer more sizes.</p>
+  <Action to={mail('Donating skates')} variant="link">
+    Donate skates
+  </Action>
+</section>

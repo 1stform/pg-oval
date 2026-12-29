@@ -1,0 +1,24 @@
+---
+import Lane from './Lane.astro'
+---
+
+<svg class="lettering" viewBox="0 0 1440 560" aria-hidden="true">
+  <clipPath id="letters">
+    <path d="M0 36H1250V524H0ZM1250 -2H1440V524H1250Z"></path>
+  </clipPath>
+  <g clip-path="url(#letters)">
+    <Lane
+      id="word"
+      from={0.92}
+      to={1}
+      run={[0, 0, 0, 524]}
+      paths={[
+        'M116 235A128 128 0 0 1 372 235V325A128 128 0 0 1 116 325Z',
+        'M511 -20L603 370Q647 536 691 370L783 -20',
+        'M1178 235A128 128 0 0 0 922 235V325A128 128 0 0 0 1178 325Z',
+        'M1178 30V530',
+        'M1328 -10V530',
+      ]}
+    />
+  </g>
+</svg>

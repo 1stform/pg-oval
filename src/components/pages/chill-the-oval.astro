@@ -1,0 +1,41 @@
+---
+import Action from '../Action.astro'
+import Photo from '../Photo.astro'
+import { links, mail } from '../../data/oval'
+---
+
+<section>
+  <h2>Keep the ice through a thaw</h2>
+  <p>
+    Right now, the weather sets our season. A refrigerated concrete surface would help the ice crew open
+    earlier, keep the track frozen through warm spells and make room for other activities outside winter.
+  </p>
+  <p>The City of Prince George accepts donations for the project and issues tax receipts.</p>
+  <Action to={links.donate}>Donate through CanadaHelps</Action>
+</section>
+<Photo name="aerial" />
+<section>
+  <h2>The project</h2>
+  <p>
+    The Society estimates a cost of $5–6 million for refrigeration and a concrete base. Local contributions
+    help demonstrate community support when the Society seeks larger grants.
+  </p>
+  <Action to="/documents/donation_brochure_rev2.pdf" variant="link">
+    Campaign brochure (PDF)
+  </Action>
+</section>
+<section>
+  <h2>Other ways to help</h2>
+  <p>
+    Share the project with a neighbour, connect us with a local sponsor or tell us about a grant. You can also
+    join the Society or volunteer on the ice crew.
+  </p>
+  <div class="actions">
+    <Action to={mail('Chill the Oval')} variant="outline">
+      Contact the Society
+    </Action>
+    <Action to="/volunteer/" variant="link">
+      Volunteer
+    </Action>
+  </div>
+</section>

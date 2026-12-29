@@ -1,0 +1,45 @@
+---
+import Action from '../Action.astro'
+import { href } from '../../lib/site'
+const documents = [
+  ['Policy manual', 'February 2018', 'oios_policy_manual_-_approved_feb_2018.pdf', 'PDF'],
+  ['President’s report', '2025–26', 'president_report_25_26.pdf', 'PDF'],
+  ['Treasurer’s report', 'November 2025', 'treasurers_report_november_13_2025_agm.doc', 'DOC'],
+]
+---
+
+<section>
+  <h2>What the Society does</h2>
+  <p>
+    Our volunteers make and maintain the ice, look after the buildings and run skate rentals. Admission fees,
+    memberships and donations help cover operating costs so people in northern BC can skate for fun, fitness
+    or competition.
+  </p>
+  <div class="actions">
+    <Action to="/membership/" variant="outline">
+      Become a member
+    </Action>
+    <Action to="/volunteer/" variant="link">
+      Volunteer
+    </Action>
+  </div>
+</section>
+<section>
+  <h2>Policies and annual reports</h2>
+  <p>
+    The policy manual covers the board’s responsibilities, volunteer roles, facility safety and admission
+    fees. It includes the volunteer handbook and agreement.
+  </p>
+  <ul class="files">
+    {documents.map(([title, date, file, format]) => (
+      <li>
+        <a href={href('/documents/' + file)} download={import.meta.env.BASE_URL === '/'}>
+          {title}
+          <small>
+            {date}, {format}
+          </small>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

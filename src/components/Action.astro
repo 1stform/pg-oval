@@ -1,0 +1,19 @@
+---
+import { href } from '../lib/site'
+interface Props {
+  to: string
+  variant?: 'button' | 'outline' | 'link'
+  blank?: boolean
+}
+const { to, variant = 'button', blank } = Astro.props
+---
+
+<a
+  class:list={['action', variant]}
+  href={href(to)}
+  target={blank ? '_blank' : undefined}
+  rel={blank ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+  {blank && <span class="sr"> (opens in a new tab)</span>}
+</a>

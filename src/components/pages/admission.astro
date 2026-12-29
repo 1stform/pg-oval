@@ -1,0 +1,58 @@
+---
+import { rates, money, links, season } from '../../data/oval'
+import Compare from '../Compare.astro'
+import Action from '../Action.astro'
+import { pathFor } from '../../lib/site'
+---
+
+<section>
+  <h2>Single admission</h2>
+  <p>
+    Pay cash at the box on the post outside Canfor House, or pay in the Oval’s online store. Online prices
+    include the card fee.
+  </p>
+  <table>
+    <caption class="sr">Cost per visit in Canadian dollars</caption>
+    <thead>
+      <tr>
+        <th scope="col">Per visit</th>
+        <th scope="col">Cash</th>
+        <th scope="col">Online</th>
+      </tr>
+    </thead>
+    <tbody>
+      {[rates.single, rates.family].map((r, i) => (
+        <tr>
+          <th scope="row">{i ? 'Family' : 'Individual'}</th>
+          <td>{money(r.cash)}</td>
+          <td>{money(r.online)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>
+    Check <a href={pathFor('hours')}>ice conditions</a> before paying for a visit. The store handles payments
+    and confirms availability.
+  </p>
+  <Action to={links.admission}>Pay for a skate</Action>
+</section>
+<section>
+  <h2>{season} season passes</h2>
+  <p>
+    Come back all winter for {money(rates.single.pass)} per person or {money(rates.family.pass)} per family.
+    Your pass includes annual Society membership.
+  </p>
+  <Compare />
+  <Action to="/membership/" variant="outline">
+    Choose a membership
+  </Action>
+</section>
+<section>
+  <h2>Gift memberships</h2>
+  <p>
+    Give someone a season of skating. They can redeem their gift card for an individual or family membership.
+  </p>
+  <Action to={links.gift} variant="link">
+    View gift cards
+  </Action>
+</section>

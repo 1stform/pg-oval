@@ -1,0 +1,75 @@
+---
+import Action from '../Action.astro'
+import { rates, money } from '../../data/oval'
+const questions = [
+  [
+    'Is the Oval open today?',
+    'Start with our latest ice update. Even during the regular season, a warm day or a maintenance shift can change the schedule.',
+    '/hours/',
+    'Check ice conditions',
+  ],
+  [
+    'Do I need speed skates?',
+    'Any skates are fine for an open session. We set aside some hours for speed skates and Nordic blades only.',
+    '/hours/#schedule',
+    'See the schedule',
+  ],
+  [
+    'Can I rent skates?',
+    'Yes, when volunteers are on duty between noon and 4 pm on weekends. A two-hour rental costs ' +
+      money(rates.rental.cash) +
+      ' in cash. Ask about available sizes and styles before paying.',
+    '/rentals/',
+    'Skate rentals',
+  ],
+  [
+    'Where can I change?',
+    'There’s a heated change room in Canfor House, the log building beside the track. Look for the red roof.',
+    '/contact/',
+    'Get directions',
+  ],
+  [
+    'Can I bring a stroller?',
+    'Strollers and sleds can use the inside lane during open skating. Check carefully for other skaters before crossing.',
+    '/rules/',
+    'Read the rules',
+  ],
+  [
+    'Can my children skate on their own?',
+    'A responsible adult needs to accompany every child under 12. There is no on-ice supervision. We recommend helmets for all ages.',
+  ],
+  [
+    'Can we play hockey?',
+    'Please leave sticks, pucks and nets at home so everyone can share the track safely. Look for a community rink that allows hockey.',
+    'https://www.princegeorge.ca/parks-recreation/arenas-skating',
+    'City rinks',
+  ],
+  [
+    'Can I bring a dog?',
+    'Please leave pets at home to protect the ice and keep the track clear for skaters.',
+  ],
+]
+---
+
+<section>
+  <h2>Before you arrive</h2>
+  <div class="questions">
+    {questions.map(([q, a, to, label]) => (
+      <details>
+        <summary>{q}</summary>
+        <p>{a}</p>
+        {to && (
+          <Action variant="link" to={to}>
+            {label}
+          </Action>
+        )}
+      </details>
+    ))}
+  </div>
+</section>
+<section>
+  <h2>Still have a question?</h2>
+  <Action to="/contact/" variant="outline">
+    Contact the Oval
+  </Action>
+</section>

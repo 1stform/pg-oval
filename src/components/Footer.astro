@@ -1,0 +1,47 @@
+---
+import { url, groups, pathFor, pages } from '../lib/site'
+import { address, email, society, links } from '../data/oval'
+---
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a class="footer-logo" href={url()}>
+        <img
+          src={url('brand/pg-oval-primary-night.svg')}
+          alt="Prince George Oval home"
+          width="220"
+          height="36"
+        />
+      </a>
+      <address>
+        <a href={links.maps}>
+          {address}
+          <br />
+          Prince George, BC
+        </a>
+        <a href={'mailto:' + email}>{email}</a>
+      </address>
+    </div>
+    {groups.map((g) => (
+      <div>
+        <h2>{g.title}</h2>
+        <ul>
+          {g.items.map((i) => (
+            <li>
+              <a href={pathFor(i)}>{pages[i].label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="footnote">
+    <span>
+      © {new Date().getFullYear()} {society}
+    </span>
+    <a href={links.facebook}>Facebook</a>
+    <a href={links.instagram}>Instagram</a>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>

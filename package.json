@@ -1,0 +1,44 @@
+{
+  "name": "pg-oval",
+  "version": "1.0.0",
+  "description": "Prince George Outdoor Ice Oval visitor website and identity",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build && node scripts/routes.mjs",
+    "build:pages": "GITHUB_PAGES_URL=https://projects.1stform.ca/pg-oval/ astro build && GITHUB_PAGES_URL=https://projects.1stform.ca/pg-oval/ node scripts/routes.mjs dist-pages/pg-oval && touch dist-pages/pg-oval/.nojekyll",
+    "preview": "astro preview",
+    "build:states": "node scripts/states.mjs",
+    "pretest": "npm run build && npm run build:states",
+    "test": "playwright test",
+    "format": "prettier --write \"src/**/*.{astro,css,ts}\" \"scripts/*.mjs\" \"tests/*.ts\" astro.config.mjs playwright.config.ts",
+    "make:pg-oval": "node brands/pg-oval/source/make-brand.mjs && node scripts/finish.mjs pg-oval && node scripts/sync.mjs && node scripts/logo-proof.mjs",
+    "brand:check": "node scripts/finish.mjs --check && node scripts/check.mjs pg-oval",
+    "brand:pack": "brandkit pack brands --out releases --name \"PG Oval\"",
+    "brand:build": "brandkit build brands/pg-oval/brand.json --out .work/kit",
+    "brand:setup": "node scripts/link-brandkit.mjs",
+    "brand:guide": "node scripts/guide.mjs",
+    "review": "node scripts/review.mjs",
+    "brand": "npm run brand:setup && npm run make:pg-oval && npm run brand:check && npm run brand:build && npm run brand:pack && npm run brand:guide",
+    "package": "node scripts/package.mjs"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "dependencies": {
+    "@lucide/astro": "^1.93.0",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "cheerio": "^1.2.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  },
+  "private": true,
+  "overrides": {
+    "css-what": "8.1.0"
+  }
+}

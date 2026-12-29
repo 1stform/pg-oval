@@ -1,0 +1,47 @@
+---
+import Action from '../Action.astro'
+import Photo from '../Photo.astro'
+import { links, email, address, society } from '../../data/oval'
+---
+
+<section>
+  <h2>{address}</h2>
+  <p>
+    Prince George, British Columbia. Look behind the CN Centre for the 400-metre track and the red roof of
+    Canfor House.
+  </p>
+  <div class="actions">
+    <Action to={links.maps}>Get directions</Action>
+    <Action variant="link" to="/hours/">
+      Check hours
+    </Action>
+  </div>
+</section>
+<Photo name="aerial" />
+<section>
+  <h2>Get in touch</h2>
+  <p>
+    For questions about skating, equipment, volunteer shifts or hosting an event, email our volunteer team.
+  </p>
+  <Action variant="link" to={'mailto:' + email}>
+    {email}
+  </Action>
+  <div class="actions">
+    <Action to={links.facebook} variant="link">
+      Facebook
+    </Action>
+    <Action to={links.instagram} variant="link">
+      Instagram
+    </Action>
+  </div>
+</section>
+<section>
+  <h2>Mailing address</h2>
+  <address>
+    {society}
+    <br />
+    c/o 3075 Island Park Drive
+    <br />
+    Prince George, BC V2M 7B7
+  </address>
+</section>

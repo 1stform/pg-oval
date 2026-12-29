@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Action from '../components/Action.astro'
+import Bend from '../components/Bend.astro'
+import '../styles/inside.css'
+---
+
+<Layout title="Page not found" description="Find skating hours, admission and directions for PG Oval.">
+  <div class="page-head">
+    <div>
+      <h1>You’ve skated off the track</h1>
+      <p>This page doesn’t exist, or it has moved. The hours and prices are still where you left them.</p>
+      <div class="actions">
+        <Action to="/">Go to the home page</Action>
+        <Action to="/hours/" variant="link">
+          Hours and ice conditions
+        </Action>
+      </div>
+    </div>
+    <Bend name="track" />
+  </div>
+  <div class="finish" aria-hidden="true"></div>
+</Layout>

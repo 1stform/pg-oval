@@ -1,0 +1,62 @@
+---
+import { url } from '../../lib/site'
+import PhotoView from '../Photo.astro'
+import { photos, type Photo } from '../../data/oval'
+const keys = Object.keys(photos) as Photo[]
+---
+
+<section>
+  <h2>Around the track</h2>
+  <p>
+    Thank you to <a href="https://tourismpg.com/">Tourism Prince George</a> and{' '}
+    <a href="https://www.instagram.com/d.rigo.media/">Darrin Rigo Media</a> for sharing their work with the
+    Oval.
+  </p>
+  <div class="gallery across">
+    {keys.map((name, i) => (
+      <a href={url('photos/' + name + '.webp')} aria-label={'Enlarge photo. ' + photos[name]}>
+        <PhotoView name={name} small={i % 5 > 1 && i < keys.length - 1} />
+      </a>
+    ))}
+  </div>
+</section>
+<dialog aria-label="Photo viewer">
+  <form method="dialog">
+    <button aria-label="Close photo">Close</button>
+  </form>
+  <img alt="" id="viewer" />
+  <div class="viewer-controls">
+    <button aria-label="Previous photo">Previous</button>
+    <div aria-live="polite"></div>
+    <button aria-label="Next photo">Next</button>
+  </div>
+</dialog>
+<script>
+  const dialog = document.querySelector('dialog')!
+  const viewer = dialog.querySelector<HTMLImageElement>('#viewer')!
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('.gallery a'))
+  const controls = dialog.querySelectorAll<HTMLButtonElement>('.viewer-controls button')
+  const caption = dialog.querySelector('.viewer-controls div')!
+  let index = 0
+  function display(num: number) {
+    index = (num + items.length) % items.length
+    viewer.src = items[index].href
+    caption.textContent = index + 1 + ' of ' + items.length + '. ' + items[index].querySelector('img')!.alt
+  }
+  items.forEach((item, i) =>
+    item.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      e.preventDefault()
+      display(i)
+      dialog.showModal()
+    }),
+  )
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close()
+  })
+  controls.forEach((b, i) => b.addEventListener('click', () => display(index + (i ? 1 : -1))))
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') display(index + 1)
+    if (e.key === 'ArrowLeft') display(index - 1)
+  })
+</script>

@@ -1,0 +1,124 @@
+---
+import { rates, money } from '../data/oval'
+---
+
+<div id="compare" class="sign" hidden>
+  <h3>Pass or single visits?</h3>
+  <div class="choices">
+    <label>
+      Skaters
+      <select name="kind">
+        <option value="single">Individual</option>
+        <option value="family">Family</option>
+      </select>
+    </label>
+    <label>
+      Pay per visit
+      <select name="payment">
+        <option value="cash">Cash</option>
+        <option value="online">Online</option>
+      </select>
+    </label>
+  </div>
+  <label for="visits" class="range-title">
+    Visits this season <span>12</span>
+  </label>
+  <input type="range" min="1" max="30" value="12" id="visits" />
+  <div class="totals">
+    <div>
+      Single visits <strong>{money(12 * rates.single.cash)}</strong>
+    </div>
+    <div>
+      Season pass <strong>{money(rates.single.pass)}</strong>
+    </div>
+  </div>
+  <output for="visits" aria-live="polite"></output>
+</div>
+<script>
+  import { rates, money } from '../data/oval'
+  const panel = document.querySelector<HTMLElement>('#compare')!
+  const visits = panel.querySelector('input')!
+  const [kind, payment] = panel.querySelectorAll('select')
+  const [payAsYouGo, season] = panel.querySelectorAll('strong')
+  function compare() {
+    const price = kind.value === 'single' ? rates.single : rates.family
+    const total = visits.valueAsNumber * (payment.value === 'cash' ? price.cash : price.online)
+    const difference = price.pass - total
+    panel.querySelector('span')!.textContent = visits.value
+    payAsYouGo.textContent = money(total)
+    season.textContent = money(price.pass)
+    panel.querySelector('output')!.textContent =
+      difference === 0
+        ? 'Both options cost the same.'
+        : (difference < 0 ? 'A season pass saves you ' : 'Paying per visit saves you ') +
+          money(Math.abs(difference)) +
+          '.'
+  }
+  panel.hidden = false
+  panel.addEventListener('input', compare)
+  compare()
+</script>
+<style>
+  #compare {
+    margin: 26px 0 4px;
+    background: var(--page);
+  }
+  #compare h3 {
+    margin: 0 0 18px;
+    font: 900 clamp(24px, 2vw, 34px) / 1.1 var(--sign);
+    letter-spacing: -0.02em;
+  }
+  .choices,
+  .totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  label,
+  output {
+    font-weight: 700;
+  }
+  select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px 10px 9px;
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    color: var(--ink);
+    background: var(--field);
+    font: 400 17px/1.3 var(--body);
+    cursor: pointer;
+  }
+  .range-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 22px;
+  }
+  .range-title span {
+    font-size: 24px;
+  }
+  input {
+    width: 100%;
+    height: 32px;
+    margin: 0 0 14px;
+    accent-color: var(--link);
+    cursor: pointer;
+  }
+  strong {
+    display: block;
+    font: 900 clamp(34px, 3vw, 54px) / 1.1 var(--sign);
+    letter-spacing: -0.03em;
+  }
+  output {
+    display: block;
+    margin-top: 16px;
+    font-size: 20px;
+  }
+  @media (max-width: 480px) {
+    .choices {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

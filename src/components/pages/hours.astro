@@ -1,0 +1,39 @@
+---
+import { links } from '../../data/oval'
+import Notice from '../Notice.astro'
+import Week from '../Week.astro'
+import Seasons from '../Seasons.astro'
+import Action from '../Action.astro'
+---
+
+<Notice>
+  <Action to={links.facebook} variant="link">
+    Check Facebook for updates
+  </Action>
+</Notice>
+<Week />
+<section>
+  <h2>Which session to pick</h2>
+  <p>
+    During open skating, everyone is welcome on any type of skate. Long blade sessions are for speed skates
+    and Nordic blades only.
+  </p>
+</section>
+<section>
+  <h2>Wednesday evenings</h2>
+  <p>
+    The crew works on the ice from 5 to 6 pm. The Prince George Blizzard Speed Skating Club has the track from
+    6 to 7 pm. Long blade skating follows until 8:30 pm.
+  </p>
+  <Action to={links.iceClub} variant="link">
+    Blizzard Speed Skating Club
+  </Action>
+</section>
+<section>
+  <h2>Ice maintenance</h2>
+  <p>
+    The crew usually clears snow and floods the track before the first skate and again at 8:30 pm. Extra work
+    can interrupt a session. Watch for the five-minute warning and leave the ice before maintenance starts.
+  </p>
+</section>
+<Seasons />

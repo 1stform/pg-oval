@@ -1,0 +1,258 @@
+---
+import Lane from './Lane.astro'
+import { outline, grow, spruces, cuts, patches, type Box } from '../lib/track'
+import { status } from '../data/oval'
+interface Props {
+  /** Let one lane leave the track and carry on down the page. */
+  exit?: boolean
+}
+const { exit } = Astro.props
+const views = [
+  {
+    name: 'plan wide',
+    size: [1440, 800] as [number, number],
+    track: [150, 110, 1140, 500] as Box,
+    scale: 1,
+    trees: 150,
+    treeScale: 1,
+    avoid: [
+      [0, 0, 250, 110],
+      exit ? [40, 360, 262, 800] : [0, 0, 0, 0],
+      [1080, 610, 1440, 800],
+      [830, 715, 1100, 800],
+      [0, 790, 1440, 800],
+    ],
+    centre: { x: 0, y: 0, w: 166, h: 74, text: [24, 60] },
+    canfor: { x: 1352, y: 690, w: 108, h: 74, text: [1424, 776] },
+    equipment: { x: 1190, y: 744, w: 124, h: 54, text: [1114, 752], label: 'Equipment building' },
+    pins: [
+      [200, 34],
+      [1352, 690],
+      [1268, 668],
+      [1183, 502],
+    ],
+    pin: 16,
+    type: 20,
+    dot: 13,
+  },
+  {
+    name: 'plan tall',
+    size: [390, 776] as [number, number],
+    track: [38, 52, 314, 556] as Box,
+    scale: 54 / 142,
+    trees: 26,
+    treeScale: 0.72,
+    avoid: [
+      [0, 0, 130, 44],
+      exit ? [0, 330, 76, 776] : [0, 0, 0, 0],
+      [160, 672, 390, 776],
+      [0, 768, 390, 776],
+    ],
+    centre: { x: 0, y: 0, w: 88, h: 26, text: [10, 18] },
+    canfor: { x: 336, y: 686, w: 62, h: 44, text: [380, 744] },
+    equipment: { x: 214, y: 710, w: 68, h: 30, text: [250, 744], label: 'Equipment' },
+    pins: [
+      [104, 14],
+      [336, 686],
+      [290, 664],
+      [296, 540],
+    ],
+    pin: 10.5,
+    type: 14,
+    dot: 8,
+  },
+]
+---
+
+<div class:list={['track', status.state, { exit }]}>
+  {views.map((v, i) => {
+    const [width, height] = v.size
+    const [x, y, , h] = v.track
+    const half = 71 * v.scale
+    const lap = outline(v.track)
+    const lane = `M${x} ${y + h / 2}V${height + 2}`
+    return (
+      <svg
+        class={v.name}
+        viewBox={`0 0 ${width} ${height}`}
+        role="img"
+        aria-label="Plan of the Oval behind the CN Centre. Everyone skates counterclockwise. Canfor House and the equipment building stand beside one bend."
+      >
+        {spruces(v.trees, v.treeScale, v.size, grow(v.track, half), v.avoid).map((t) => (
+          <>
+            <path class={'spruce t' + t.tone} d={t.d} />
+            <circle class="tip" cx={t.x} cy={t.y} r={+(t.r * 0.16).toFixed(1)} />
+          </>
+        ))}
+        <path class="rink" d={outline(grow(v.track, -half))} />
+        <Lane
+          id={i ? 'tall' : 'wide'}
+          from={0}
+          to={i ? 0.12 : 0.06}
+          run={[0, y + h / 2, 0, height]}
+          flat={[lap]}
+          paths={exit ? [lane] : []}
+          scale={v.scale}
+        />
+        <path class="flood" d={lap} stroke-width={126 * v.scale} />
+        <path class="stripe blue" d={outline(grow(v.track, 21 * v.scale))} />
+        <path class="stripe red" d={outline(grow(v.track, -21 * v.scale))} />
+        <g class="cuts" stroke-width={2.4 * Math.max(v.scale, 0.5)}>
+          {cuts(v.track, i ? 54 : 64, i ? 4 : 9).map((d) => (
+            <path d={d} />
+          ))}
+        </g>
+        {(status.state === 'snow' || status.state === 'thaw') && (
+          <g class={status.state === 'snow' ? 'drifts' : 'puddles'}>
+            {patches(v.track, status.state === 'snow' ? 90 : 26, i ? 0.42 : 1, 11)
+              // Keep the lane labels readable.
+              .filter((p) => i || p.y < 540 || p.x < 420 || p.x > 800)
+              .map((p) => (
+                <ellipse cx={p.x} cy={p.y} rx={p.r * 1.35} ry={p.r * 0.85} />
+              ))}
+          </g>
+        )}
+        <path class="lap" d={lap} />
+        {!i && (
+          <g class="lane-text">
+            <path id="outside" d="M400 659H1040A299 299 0 0 0 1339 360" />
+            <path id="inside" d="M400 575H1040A215 215 0 0 0 1255 360" />
+            <text>
+              <textPath href="#outside" startOffset="60">
+                Faster skaters keep to the outside
+              </textPath>
+            </text>
+            <text>
+              <textPath href="#inside" startOffset="60">
+                Slower skaters keep to the inside
+              </textPath>
+            </text>
+          </g>
+        )}
+        <g class="places" font-size={v.type}>
+          <rect class="arena" x={v.centre.x} y={v.centre.y} width={v.centre.w} height={v.centre.h} />
+          <rect class="ridge" x={v.centre.x} y={v.centre.y} width={v.centre.w} height={v.centre.h * 0.43} />
+          <text x={v.centre.text[0]} y={v.centre.text[1]}>
+            CN Centre
+          </text>
+          {[v.canfor, v.equipment].map((b, n) => (
+            <g class={n ? 'shed' : 'cabin'}>
+              <g transform={`translate(${b.x} ${b.y}) rotate(${n ? -8 : -38})`}>
+                <rect x={-b.w / 2} y={-b.h / 2} width={b.w} height={b.h / 2} />
+                <rect class="shade" x={-b.w / 2} y="0" width={b.w} height={b.h / 2} />
+                <path d={`M${-b.w / 2} 0H${b.w / 2}`} />
+              </g>
+              <text x={b.text[0]} y={b.text[1]} text-anchor="end">
+                {n ? v.equipment.label : 'Canfor House'}
+              </text>
+            </g>
+          ))}
+        </g>
+        {v.pins.map(([px, py], n) => (
+          <g class="pin">
+            <circle cx={px} cy={py} r={v.pin} />
+            <text x={px} y={py + v.pin * 0.38} text-anchor="middle" font-size={v.pin * 1.15}>
+              {n + 1}
+            </text>
+          </g>
+        ))}
+        <g class="truck" display="none">
+          <g transform={`scale(${i ? 0.55 : 1})`}>
+            <rect x="-30" y="-14" width="42" height="28" />
+            <rect class="cab" x="12" y="-14" width="18" height="28" />
+          </g>
+        </g>
+        {Array.from({ length: 5 }, (_, n) => (
+          <circle class={'skater s' + n} r={v.dot} display="none" />
+        ))}
+      </svg>
+    )
+  })}
+  <div class="infield">
+    <slot />
+  </div>
+</div>
+<script>
+  import '../lib/live'
+  import { casts, type Scene } from '../lib/clock'
+  // Where each skater starts and how many laps they finish while the button says Stop.
+  const pace = [
+    [0, 1],
+    [0.3, 2],
+    [0.52, 1],
+    [0.68, 3],
+    [0.86, 1],
+  ]
+  const button = document.querySelector<HTMLButtonElement>('.lap-button')
+  const still = matchMedia('(prefers-reduced-motion: reduce)')
+  let cast = casts.waiting
+  // Before the season nobody is on the track until a visitor asks for a lap.
+  let dreaming = false
+  const views = [...document.querySelectorAll<SVGSVGElement>('.plan')].map((svg) => {
+    const line = svg.querySelector<SVGPathElement>('.lap')!
+    const flood = svg.querySelector<SVGPathElement>('.flood')!
+    const cuts = [...svg.querySelectorAll<SVGPathElement>('.cuts path')]
+    const skaters = [...svg.querySelectorAll<SVGCircleElement>('.skater')]
+    const truck = svg.querySelector<SVGGElement>('.truck')!
+    const drifts = [...svg.querySelectorAll<SVGElement>('.drifts ellipse')]
+    const length = line.getTotalLength()
+    const at = (share: number) => line.getPointAtLength((((share % 1) + 1) % 1) * length)
+    return (progress: number, moving: boolean) => {
+      const count = dreaming ? 1 : cast.skaters
+      skaters.forEach((skater, i) => {
+        skater.setAttribute('display', i < count ? 'inline' : 'none')
+        if (i >= count) return
+        const [start, laps] = cast.together ? [-0.028 * i, 2] : pace[i]
+        const { x, y } = at(start + laps * progress)
+        skater.setAttribute('transform', `translate(${x} ${y})`)
+      })
+      truck.setAttribute('display', cast.truck ? 'inline' : 'none')
+      if (cast.truck) {
+        const a = at(progress)
+        const b = at(progress + 0.002)
+        const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
+        truck.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${angle})`)
+      }
+      const flooding = cast.truck && moving
+      flood.style.strokeDasharray = flooding ? `${length * progress} ${length}` : `0 ${length}`
+      drifts.forEach((drift, i) => (drift.style.opacity = moving && i / drifts.length < progress ? '0' : '1'))
+      // A lone skater leaves cuts behind them. Otherwise the ice is already cut, or still smooth.
+      cuts.forEach((cut, i) => {
+        const done = i / cuts.length < progress - 0.008
+        const shown = dreaming ? !moving || done : cast.marks && !(flooding && done)
+        cut.style.opacity = shown ? '1' : '0'
+      })
+    }
+  })
+  const draw = (progress: number, moving = false) => views.forEach((view) => view(progress, moving))
+  let frame = 0
+  function stop() {
+    cancelAnimationFrame(frame)
+    frame = 0
+    draw(0)
+    if (button) button.textContent = cast.button || ''
+  }
+  function skate() {
+    const begin = performance.now()
+    dreaming = cast === casts.waiting
+    button!.textContent = 'Stop'
+    const step = (now: number) => {
+      const progress = Math.max(0, now - begin) / (cast.truck ? 16000 : 10000)
+      if (progress >= 1) return stop()
+      draw(progress, true)
+      frame = requestAnimationFrame(step)
+    }
+    frame = requestAnimationFrame(step)
+  }
+  function set() {
+    cast = casts[(document.documentElement.dataset.scene || 'waiting') as Scene]
+    dreaming = false
+    stop()
+    if (!button) return
+    button.hidden = still.matches || !cast.button
+    if (!button.hidden && cast !== casts.waiting) skate()
+  }
+  set()
+  document.addEventListener('scene', set)
+  button?.addEventListener('click', () => (frame ? stop() : skate()))
+</script>

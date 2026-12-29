@@ -1,0 +1,134 @@
+---
+import Layout from '../layouts/Layout.astro'
+import Track from '../components/Track.astro'
+import Turn from '../components/Turn.astro'
+import Lane from '../components/Lane.astro'
+import Lettering from '../components/Lettering.astro'
+import Week from '../components/Week.astro'
+import Photo from '../components/Photo.astro'
+import Action from '../components/Action.astro'
+import { pathFor } from '../lib/site'
+import { status, updateDate, rates, money, name, address, links } from '../data/oval'
+import { seasons } from '../data/history'
+import { stem } from '../lib/track'
+import '../styles/home.css'
+const best = seasons.reduce((a, b) => ((b[1] || 0) > (a[1] || 0) ? b : a))
+const last = seasons[seasons.length - 1]
+const prices = [
+  ['One skater', rates.single.cash],
+  ['Family', rates.family.cash],
+  ['Rental skates', rates.rental.cash],
+  ['Season pass', rates.single.pass],
+  ['Family season pass', rates.family.pass],
+] as const
+---
+
+<Layout description="Plan a visit to the Prince George Outdoor Ice Oval. Check ice conditions, public skating hours, admission, rentals and season passes.">
+  <div class:list={['home', status.state]}>
+    <Track exit>
+      <h1>
+        <span class="sr">{name}: </span>
+        <span class="lines" data-headline>
+          <span>{status.headline[0]}</span> <span>{status.headline[1]}</span>
+        </span>
+      </h1>
+      <div class="say" style={stem([0.06, 0.12])}>
+        <p>
+          {status.note} Updated <time datetime={status.date}>{updateDate}</time>.
+        </p>
+        <p class="live" data-live hidden></p>
+        <div class="go">
+          <Action to="/hours/">Ice updates</Action>
+          <button class="lap-button" type="button" hidden>
+            Skate a lap
+          </button>
+        </div>
+      </div>
+    </Track>
+    <h2 class="sr">Your visit, step by step</h2>
+    <ol class="steps beside" style={stem([0.06, 0.18], [0.12, 0.2], [0.12, 0.62])}>
+      <li>
+        <span class="number">1</span>
+        <h3>Come around behind the CN Centre</h3>
+        <p>
+          {address}. <a href={links.maps}>Get directions</a>
+        </p>
+      </li>
+      <li>
+        <span class="number">2</span>
+        <h3>Change in Canfor House</h3>
+        <p>It’s the log building with the red roof, and it’s heated.</p>
+      </li>
+      <li>
+        <span class="number">3</span>
+        <h3>Pay at the box on the post</h3>
+        <p>
+          Bring cash, or <a href={pathFor('admission')}>pay online</a>.
+        </p>
+      </li>
+      <li>
+        <span class="number">4</span>
+        <h3>Skate counterclockwise</h3>
+        <p>
+          Look both ways before you cross. Slower skaters stay inside, faster ones pass outside.{' '}
+          <a href={pathFor('rules')}>Skating rules</a>
+        </p>
+      </li>
+    </ol>
+    <svg class="turn turn-narrow" viewBox="0 0 390 112" aria-hidden="true">
+      <Lane
+        id="bend"
+        from={0.62}
+        to={0.92}
+        run={[38, 0, 390, 84]}
+        paths={['M38 -2V24A60 60 0 0 0 98 84H400']}
+        scale={54 / 142}
+      />
+    </svg>
+    <div class="boards beside" style={stem([0.18, 0.52], [0.2, 0.52])}>
+      <Week />
+      <section class="sign green prices">
+        <h2>Prices</h2>
+        <dl>
+          {prices.map(([label, price]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{money(price)}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>
+          Single visits and rentals cost 50¢ more <a href={pathFor('admission')}>online</a>. Rentals last two
+          hours and run on weekends from noon to 4 pm, when volunteers are in.
+        </p>
+      </section>
+      <Photo name="friends" />
+    </div>
+    <Turn />
+    <div class="beside-right" style={stem([0.7, 0.92])}>
+      <div class="help">
+        <Photo name="club" />
+        <section class="sign orange">
+          <h2>Help wanted, unpaid</h2>
+          <p>
+            We flood the track, clear the snow, fix the machines and fit rental skates. Tell us when you’re
+            free and what you’d like to learn.
+          </p>
+          <Action to="/volunteer/" variant="link">
+            Volunteer at the Oval
+          </Action>
+        </section>
+      </div>
+      <section class="weather">
+        <h2>We’d like to stop waiting on the weather</h2>
+        <p>
+          We skated {best[1]} days in {best[0]}. Last winter it was {last[1]}. Chill the Oval is raising money
+          for a refrigerated surface, so a warm spell doesn’t cost us the season.{' '}
+          <a href={pathFor('hours') + '#seasons'}>See every winter</a> or{' '}
+          <a href={pathFor('chill-the-oval')}>help us keep the ice</a>.
+        </p>
+      </section>
+    </div>
+    <Lettering />
+  </div>
+</Layout>

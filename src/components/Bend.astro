@@ -1,0 +1,13 @@
+---
+import Photo from './Photo.astro'
+import { rings } from '../lib/track'
+import type { Photo as Name } from '../data/oval'
+const { name } = Astro.props as { name: Name }
+---
+
+<div class:list={['bend', name]}>
+  {rings.map((style) => (
+    <span {style} />
+  ))}
+  <Photo {name} eager />
+</div>
